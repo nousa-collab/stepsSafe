@@ -78,8 +78,11 @@ export function VideoPlayer({
 
     const id = extractYouTubeId(linkInput);
     if (!id) {
+      const isChannelUrl = /youtube\.com\/(@|channel\/|c\/)/i.test(linkInput);
       setLinkError(
-        "Lien YouTube invalide. Exemple accepté : https://www.youtube.com/watch?v=... ou https://youtu.be/..."
+        isChannelUrl
+          ? "Ce lien mène à une chaîne YouTube complète et non à une vidéo. Ouvrez une vidéo précise de la chaîne et copiez son lien (ex. https://www.youtube.com/watch?v=... ou https://youtu.be/...)."
+          : "Lien YouTube invalide. Exemple accepté : https://www.youtube.com/watch?v=... ou https://youtu.be/..."
       );
       return;
     }
