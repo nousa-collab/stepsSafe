@@ -1,0 +1,6 @@
+{
+  "name": "SafeStep",
+  "description": "Plateforme d'exercices adaptés et de bien-être pour l'ostéoporose, conçue pour renforcer l'équilibre, la posture et la mobilité en toute sécurité.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
