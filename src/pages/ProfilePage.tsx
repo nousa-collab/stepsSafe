@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { CheckCircle2, RotateCcw, Trash2, Save } from "lucide-react";
 import { DashboardLayout } from "../components/DashboardLayout";
+import { QrCodeShare } from "../components/QrCodeShare";
 import {
   useLocalStorage,
   ACTIVITY_LOGS_KEY,
@@ -10,6 +11,11 @@ import {
   type ActivityLog,
   type UserProfile,
 } from "../hooks/useLocalStorage";
+import {
+  PERSONALIZATION_KEY,
+  defaultPersonalization,
+  type UserPersonalization,
+} from "../utils/personalization";
 
 export function ProfilePage() {
   const [user, setUser] = useLocalStorage<UserProfile>(
@@ -19,6 +25,10 @@ export function ProfilePage() {
   const [, setActivityLogs] = useLocalStorage<ActivityLog[]>(
     ACTIVITY_LOGS_KEY,
     createSeedActivityLogs
+  );
+  const [, setPersonalization] = useLocalStorage<UserPersonalization>(
+    PERSONALIZATION_KEY,
+    defaultPersonalization
   );
 
   const [name, setName] = useState(user.name);
@@ -52,6 +62,7 @@ export function ProfilePage() {
   const handleResetAllData = () => {
     setActivityLogs([]);
     setUser(defaultUserProfile);
+    setPersonalization(defaultPersonalization);
     setName(defaultUserProfile.name);
     setEmail(defaultUserProfile.email);
     setWeeklyTarget(defaultUserProfile.weeklyTargetSessions);
@@ -223,6 +234,9 @@ export function ProfilePage() {
           )}
         </div>
       </section>
+
+      {/* QR Code Access Card */}
+      <QrCodeShare variant="card" />
     </DashboardLayout>
   );
 }

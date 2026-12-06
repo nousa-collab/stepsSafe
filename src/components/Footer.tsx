@@ -1,7 +1,11 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ShieldPlus, AlertCircle } from "lucide-react";
+import { ShieldPlus, AlertCircle, QrCode } from "lucide-react";
+import { QrCodeShare } from "./QrCodeShare";
 
 export function Footer() {
+  const [isQrOpen, setIsQrOpen] = useState(false);
+
   return (
     <footer className="bg-white border-t border-[#DDE7E3] mt-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
@@ -39,6 +43,14 @@ export function Footer() {
               Plateforme d'exercices adaptés pour accompagner la santé osseuse,
               l'équilibre et la posture au quotidien.
             </p>
+            <button
+              type="button"
+              onClick={() => setIsQrOpen(true)}
+              className="min-h-[44px] px-4 py-2 rounded-[10px] border border-[#DDE7E3] bg-[#F8FAF9] hover:bg-[#DFF3EC] text-sm font-semibold text-[#145C52] inline-flex items-center gap-2 transition-colors cursor-pointer"
+            >
+              <QrCode className="w-4 h-4 text-[#239B8B]" aria-hidden="true" />
+              <span>QR Code d'accès mobile</span>
+            </button>
           </div>
 
           <div>
@@ -59,7 +71,7 @@ export function Footer() {
                   to="/videos"
                   className="text-[#4A5D68] hover:text-[#239B8B] transition-colors"
                 >
-                  Vidéos guidées
+                  Fiches illustrées
                 </Link>
               </li>
               <li>
@@ -127,6 +139,10 @@ export function Footer() {
           <p>Conçu pour un mouvement sûr et accessible.</p>
         </div>
       </div>
+
+      {isQrOpen && (
+        <QrCodeShare variant="modal" onClose={() => setIsQrOpen(false)} />
+      )}
     </footer>
   );
 }

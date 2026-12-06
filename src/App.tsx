@@ -33,6 +33,7 @@ export default function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/exercises" element={<ExercisesPage />} />
             <Route path="/videos" element={<VideosPage />} />
+            <Route path="/guides" element={<VideosPage />} />
             <Route path="/program" element={<ProgramPage />} />
             <Route path="/progress" element={<ProgressPage />} />
             <Route path="/profile" element={<ProfilePage />} />

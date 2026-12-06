@@ -11,7 +11,7 @@ import {
 const navItems = [
   { to: "/", label: "Accueil" },
   { to: "/exercises", label: "Exercices" },
-  { to: "/videos", label: "Vidéos" },
+  { to: "/videos", label: "Illustrations" },
   { to: "/education", label: "Éducation" },
   { to: "/program", label: "Mon programme" },
 ];

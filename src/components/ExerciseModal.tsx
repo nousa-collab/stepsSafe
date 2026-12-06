@@ -11,19 +11,22 @@ import {
   DIFFICULTY_LABELS,
   type Exercise,
 } from "../data/exercises";
-import { VideoPlayer } from "./VideoPlayer";
+import type { IllustratedExercise } from "../data/illustratedExercises";
+import { ExerciseVisual } from "./ExerciseVisual";
 
-interface ExerciseModalProps {
-  exercise: Exercise | null;
+export type ModalExerciseItem = Exercise | IllustratedExercise;
+
+interface ExerciseModalProps<T extends ModalExerciseItem = ModalExerciseItem> {
+  exercise: T | null;
   onClose: () => void;
-  onLogExercise?: (exercise: Exercise) => void;
+  onLogExercise?: (exercise: T) => void;
 }
 
-export function ExerciseModal({
+export function ExerciseModal<T extends ModalExerciseItem>({
   exercise,
   onClose,
   onLogExercise,
-}: ExerciseModalProps) {
+}: ExerciseModalProps<T>) {
   const [loggedJustNow, setLoggedJustNow] = useState(false);
 
   useEffect(() => {
@@ -46,6 +49,9 @@ export function ExerciseModal({
   }, [exercise, onClose]);
 
   if (!exercise) return null;
+
+  const isIllustrated = "imageUrl" in exercise;
+  const isApproved = "approvedByProfessional" in exercise ? exercise.approvedByProfessional : true;
 
   const handleLog = () => {
     if (onLogExercise) {
@@ -77,7 +83,7 @@ export function ExerciseModal({
               <span>{exercise.durationMinutes} min</span>
               <span aria-hidden="true">·</span>
               <span>{DIFFICULTY_LABELS[exercise.difficulty]}</span>
-              {exercise.approvedByProfessional && (
+              {isApproved && (
                 <>
                   <span aria-hidden="true">·</span>
                   <span className="text-[#145C52] font-semibold">
@@ -104,13 +110,13 @@ export function ExerciseModal({
           </button>
         </div>
 
-        {/* Video player / YouTube link */}
-        <VideoPlayer
-          exerciseId={exercise.id}
-          videoUrl={exercise.videoUrl}
+        {/* Illustrated visual & guided practice timer */}
+        <ExerciseVisual
           title={exercise.title}
           durationMinutes={exercise.durationMinutes}
           category={exercise.category}
+          imageUrl={isIllustrated ? exercise.imageUrl : undefined}
+          imageAlt={isIllustrated ? exercise.imageAlt : undefined}
           compact
         />
 

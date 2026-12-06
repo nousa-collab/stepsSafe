@@ -24,6 +24,7 @@ import {
   CATEGORY_LABELS,
   type Exercise,
 } from "../data/exercises";
+import { illustratedExercises } from "../data/illustratedExercises";
 import {
   useLocalStorage,
   ACTIVITY_LOGS_KEY,
@@ -69,8 +70,9 @@ export function ProgressPage() {
   >("all");
 
   const exerciseMap = useMemo(() => {
-    const map = new Map<string, Exercise>();
+    const map = new Map<string, { title: string; category: Exercise["category"] }>();
     exercises.forEach((ex) => map.set(ex.id, ex));
+    illustratedExercises.forEach((ex) => map.set(ex.id, ex));
     return map;
   }, []);
 

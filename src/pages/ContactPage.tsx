@@ -180,7 +180,7 @@ export function ContactPage() {
               Pour toute question technique concernant votre suivi local ou la
               lisibilité de la plateforme :{" "}
               <span className="font-semibold text-[#20333D]">
-                contact@safestep-sante.exemple
+                contact@safestep.fr
               </span>
             </p>
           </div>
